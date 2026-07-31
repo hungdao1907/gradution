@@ -76,7 +76,7 @@ export default function Carousel3D() {
 
     function tick() {
       ringAngle -= SPEED;
-      ring.style.transform = `rotateY(${ringAngle}deg)`;
+      ring!.style.transform = `rotateY(${ringAngle}deg)`;
       animId = requestAnimationFrame(tick);
     }
     animId = requestAnimationFrame(tick);
