@@ -1,0 +1,458 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap');
+
+/* ===== GLOBAL ===== */
+:root {
+  --bg-black: #0b0a09;
+  --overlay: rgba(8, 7, 6, 0.72);
+  --gold: #d4af6a;
+  --gold-soft: #e8cf9a;
+  --wine: #7a1f22;
+  --cream: #f3ede1;
+  --muted: #b9b2a3;
+  --line: rgba(212, 175, 106, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-black);
+  color: var(--cream);
+  font-family: 'Geist', sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .display {
+  font-family: 'Newsreader', serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 10px; }
+
+/* ================================================================
+   HERO — Exact copy from reference
+   ================================================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 5% 60px;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at center, transparent 0%, rgba(8, 7, 6, 0.55) 70%),
+    linear-gradient(180deg, rgba(8, 7, 6, 0.35), rgba(8, 7, 6, 0.85)),
+    url('/Vlu.jpeg');
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+/* ---------- Ảnh tốt nghiệp ---------- */
+.grad-photo-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 220px;
+  transform: translate(-50%);
+  width: 480px;
+  max-width: 100%;
+  height: 78%;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.grad-photo {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: block;
+  object-fit: contain;
+  object-position: center bottom;
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  filter: contrast(1.05) saturate(1.05) drop-shadow(0 20px 30px rgba(0, 0, 0, .3));
+}
+
+/* ---------- Caption ở giữa ---------- */
+.hero-caption {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  margin-bottom: 0;
+  transform: translateY(100px);
+  pointer-events: none;
+}
+
+.eyebrow-gold {
+  color: #e5b962;
+  letter-spacing: .25em;
+  font-size: 16px;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.hero-title {
+  font-family: 'Newsreader', serif;
+  font-size: clamp(50px, 8vw, 92px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 10px 0 0;
+}
+
+/* ---------- Footer: 2 cột trái-phải ---------- */
+.hero-footer {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: -40px;
+  transform: translateY(-20px);
+}
+
+.grad-info {
+  text-align: left;
+}
+
+.grad-info h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #fff;
+}
+
+.grad-info .major {
+  color: #e5b962;
+  font-weight: 700;
+  font-size: 18px;
+  font-style: normal;
+}
+
+.grad-info .year {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0;
+  font-size: 17px;
+  margin-top: 4px;
+}
+
+/* ---------- Countdown ---------- */
+.countdown {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.countdown .box {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 8px 12px;
+  text-align: center;
+  min-width: 50px;
+  backdrop-filter: blur(4px);
+}
+
+.countdown .num {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  font-family: 'Newsreader', serif;
+}
+
+.countdown .lbl {
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: #e5b962;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* ---------- Event info (bên phải) ---------- */
+.event-info {
+  text-align: right;
+  font-size: 15px;
+  color: #e0e0e0;
+  max-width: 320px;
+}
+
+.event-info b {
+  color: #fff;
+  font-size: 17px;
+}
+
+.event-info .school {
+  color: #fff;
+  font-weight: 700;
+  margin: 14px 0 4px;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+/* ================================================================
+   DẢI ẢNH XOAY 3D (vòng tròn, chạy nền phía sau ảnh hero)
+   ================================================================ */
+.hero-marquee {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 60%;
+  overflow: hidden;
+  z-index: 1;
+  perspective: 1300px;
+  perspective-origin: 50% 50%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
+}
+
+.marquee-track {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ================================================================
+   NAVBAR — From reference
+   ================================================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 5%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent);
+  transition: background .3s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(10, 9, 8, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 38px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  position: relative;
+  padding-bottom: 4px;
+  transition: color .3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--gold-soft);
+}
+
+.nav-icons {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-icons a {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--muted);
+  transition: all .3s ease;
+}
+
+.nav-icons a:hover {
+  border-color: var(--gold);
+  color: var(--gold-soft);
+}
+
+/* ================================================================
+   SECTIONS — From reference
+   ================================================================ */
+section {
+  padding: 110px 5%;
+  position: relative;
+}
+
+.section-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.section-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--overlay);
+}
+
+.section-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+}
+
+.section-eyebrow {
+  color: var(--muted);
+  letter-spacing: .25em;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: clamp(32px, 4vw, 46px);
+  margin: 14px 0 34px;
+  font-weight: 600;
+}
+
+.section-title em {
+  color: var(--gold-soft);
+  font-style: italic;
+}
+
+.letter-text {
+  display: flex;
+  gap: 60px;
+  align-items: flex-start;
+}
+
+.letter-text > *:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.letter-text p {
+  color: var(--muted);
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.letter-photo {
+  width: 280px;
+  min-width: 280px;
+  max-width: 40vw;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.signature {
+  margin-top: 50px;
+}
+
+.signature .sig-name {
+  color: var(--gold);
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-size: 22px;
+}
+
+.signature .sig-mark {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 44px;
+  color: var(--gold-soft);
+}
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+footer {
+  text-align: center;
+  padding: 40px 5%;
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 860px) {
+  .nav-links,
+  .nav-icons {
+    display: none;
+  }
+
+  .hero-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    transform: none;
+    margin-top: 0;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .event-info {
+    text-align: left;
+    max-width: 100%;
+  }
+
+  .grad-photo-wrap {
+    width: 100%;
+    max-width: 340px;
+    height: 45%;
+    bottom: 35%;
+  }
+
+  .letter-text {
+    flex-direction: column;
+  }
+
+  .letter-photo {
+    margin: 0 auto;
+  }
+}
